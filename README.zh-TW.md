@@ -1,6 +1,6 @@
 # Nihongo Levels
 
-以 Grok Bot 與 Grok Build 維護的 JLPT 日語單字學習網站。
+JLPT 日語單字學習網站。
 
 [English](README.md)
 
@@ -22,7 +22,7 @@ Nihongo Levels 是依 JLPT 等級（N5–N1）分類的日語單字學習網站�
 - **語音朗讀。** 由 Google Cloud TTS 的 Edge Function 產生語音；失敗時改用瀏覽器的 Web Speech API（`ja-JP`）。
 - **帳號。** 支援信箱與密碼登入，以及由 Lovable 代管的 Google 登入。
 
-這個網站在**執行時不會呼叫 Grok**。Grok 用在專案的開發與維護，說明見下。
+這個網站在**執行時不會呼叫 Grok**。
 
 ## 截圖
 
@@ -87,20 +87,6 @@ flowchart TB
 ### 規劃中
 
 文件已寫了脫離 Lovable 的評估（尚未執行）：前端可以改為靜態託管，後端則搬到獨立的 Supabase 專案。搬遷之後，音調與圖片生成需要改用自己的 AI 憑證——目前這兩項仍依賴 Lovable 的 Gemini gateway。之後也可以考慮改用 Grok API 來做這些 AI 功能。
-
-## 開發方式
-
-```mermaid
-flowchart LR
-  James[James] --> Boss[協調 bot Bot Boss]
-  Boss --> NL[Nihongo Levels Grok Bot]
-  NL --> Agents[Grok Build 雲端 agent]
-  Agents --> PRs["附建置結果／截圖的 GitHub PR"]
-  PRs --> Merge[James 合併]
-  Merge --> Sync[Lovable 從 GitHub 同步]
-```
-
-James 透過協調 bot（Bot Boss）提出需求。網站相關工作會交給專用的 Nihongo Levels Grok Bot，由它寫清楚任務，再把實作交給 Grok Build 雲端 agent。這些 agent 在功能分支上改程式，並對 `main` 開出 pull request，附上 `npm run build` 等證據；若改到介面，還會附前後截圖。Nihongo Levels bot 會審 diff 與證據，是否合併由 James 決定。合併後，GitHub 的 `main` 會同步回 Lovable。Lovable 的視覺編輯器只留給需要它的情況（例如畫面微調，或內建後端操作），一般程式修改不走這條路。
 
 ## 原始碼
 
