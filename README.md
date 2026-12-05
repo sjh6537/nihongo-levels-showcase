@@ -1,6 +1,6 @@
 # Nihongo Levels
 
-A JLPT vocabulary web app, maintained with Grok Bot and Grok Build.
+A JLPT vocabulary web app.
 
 [繁體中文](README.zh-TW.md)
 
@@ -22,7 +22,7 @@ Features confirmed in the project docs:
 - **Text-to-speech.** Speech is produced by a Google Cloud TTS edge function, with the browser’s Web Speech API (`ja-JP`) as a fallback.
 - **Accounts.** Email-and-password sign-in, plus Google sign-in hosted by Lovable.
 
-This site’s **runtime** does not call Grok. Grok is used to develop and maintain the project, as described below.
+This site’s **runtime** does not call Grok.
 
 ## Screenshots
 
@@ -87,20 +87,6 @@ Honest notes about AI and hosting:
 ### Roadmap
 
 A move off Lovable is documented as a planned evaluation, not a change already made: the frontend can be hosted as a static site, and the backend would move to a standalone Supabase project. After that move, pitch-accent and image generation would need their own AI credentials — today they depend on Lovable’s Gemini gateway. Switching those AI features to the Grok API is an option under consideration.
-
-## How it is developed
-
-```mermaid
-flowchart LR
-  James[James] --> Boss[Bot Boss coordinator bot]
-  Boss --> NL[Nihongo Levels Grok Bot]
-  NL --> Agents[Grok Build cloud agents]
-  Agents --> PRs["GitHub PRs with build results / screenshots"]
-  PRs --> Merge[James merges]
-  Merge --> Sync[Lovable syncs from GitHub]
-```
-
-James works through a coordinator bot (Bot Boss). Site work is handed to a dedicated Nihongo Levels Grok Bot, which writes a clear task and sends the coding to Grok Build cloud agents. The agents work on a feature branch and open a pull request against `main`, with evidence such as `npm run build` results and, for UI changes, before-and-after screenshots. The Nihongo Levels bot reviews the diff and the evidence; James decides whether to merge. After merge, GitHub `main` syncs back to Lovable. Lovable’s visual editor is reserved for cases that need it (for example visual tweaks or built-in backend operations), not for ordinary code changes.
 
 ## Source
 
